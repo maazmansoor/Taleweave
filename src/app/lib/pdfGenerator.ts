@@ -118,7 +118,7 @@ export async function generateStoryPDF(story: Story): Promise<void> {
     pdf.setFontSize(32);
     pdf.setFont('helvetica', 'bold');
     const titleLines = pdf.splitTextToSize(story.title, contentWidth);
-    let titleY = pageHeight / 2 - (titleLines.length * 10);
+    const titleY = pageHeight / 2 - (titleLines.length * 10);
     titleLines.forEach((line: string, index: number) => {
       const textWidth = pdf.getTextWidth(line);
       pdf.text(line, (pageWidth - textWidth) / 2, titleY + (index * 12));
